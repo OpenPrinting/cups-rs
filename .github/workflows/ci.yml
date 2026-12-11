@@ -8,6 +8,9 @@ env:
   CARGO_TERM_COLOR: always
 
 
+permissions:
+  contents: read
+
 jobs:
   # Check formatting
   fmt:
@@ -37,6 +40,9 @@ jobs:
   # only in which CUPS is provided and whether they run under emulation.
   #
   build:
+    permissions:
+      contents: read
+      packages: write
     name: Build & Test (${{ matrix.arch }}, ${{ matrix.cups }})
     runs-on: ${{ matrix.runs-on }}
     # The source-* legs build CUPS from OpenPrinting @master, an unpinned
